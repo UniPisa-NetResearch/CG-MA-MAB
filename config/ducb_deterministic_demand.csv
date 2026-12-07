@@ -1,0 +1,10 @@
+scenario,alpha,gamma
+far_constrained_exponential,1.0,0.75
+far_constrained_weibull_05,1.0,0.75
+far_constrained_weibull_075,1.0,0.75
+system_constrained_exponential,0.01,0.1
+system_constrained_weibull_05,0.01,0.1
+system_constrained_weibull_075,0.01,0.1
+unconstrained_exponential,0.01,0.75
+unconstrained_weibull_05,0.01,0.9
+unconstrained_weibull_075,0.01,0.9

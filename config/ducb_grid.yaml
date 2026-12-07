@@ -1,0 +1,8 @@
+demand: deterministic_demand
+search: cartesian_product
+alpha: [0.001, 0.01, 0.1, 1.0]
+gamma: [0.1, 0.25, 0.5, 0.6, 0.75, 0.9, 1.0]
+model: analytical
+epochs_per_candidate: 1000
+trace: traces/tuning_sim_0.csv
+criterion: minimize median CBR over time

@@ -1,0 +1,15 @@
+model: Beta-ARMA(1,1)
+ar: 0.9
+ma: 0.9
+intercept: 0
+precision: 100
+initial_uniform_bounds: [0.01, 0.99]
+initial_residuals: [0, 0]
+clip_bounds: [0.00001, 0.99999]
+burn_in: 0
+max_to_min_rate_ratio: 4
+correlated_model:
+  shared_weight: 0.4
+  individual_weight: 0.6
+offline_kmeans_seed: 42
+evaluation_epoch_seconds: 10

@@ -1,0 +1,33 @@
+actor_and_critics:
+  hidden_widths: [256, 256, 128]
+  activation: ReLU
+  critics: 2
+  initialization: PyTorch defaults
+  target_initialization: copy online critics
+optimizer: Adam
+learning_rate: 0.0003
+replay_capacity: 10000
+batch_size: 256
+first_update_after_transitions: 256
+updates_per_epoch: 1
+discount: 0.99
+tau: 0.005
+fixed_entropy_coefficient: 0.2
+smoothing_candidates: [0.02, 0.05, 0.10, 0.20]
+smoothing_tuning_traces: 5
+selected_smoothing: 0.02
+pretraining_traces: 80
+epochs_per_trace: 1000
+checkpoint_interval_traces: 10
+evaluation_checkpoint_epochs: 80000
+online_runs: 10
+epochs_per_run: 1000
+pretraining_environment: analytical
+pretraining_interactions: 80000
+online_environment: OMNeT++
+online_epoch_seconds: 10
+online_learning: true
+reset_at_trace_boundary: [replay_buffer, optimizer_states]
+preserve_across_pretraining_traces: network_weights
+sensitivity_checkpoints_epochs: [40000, 60000, 80000]
+sensitivity_from_scratch: true
