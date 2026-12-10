@@ -2,7 +2,7 @@
 
 [Architecture and training settings](config/sac.yaml) describe the reported baseline. SAC uses its own discount and entropy coefficients.
 
-**State and reward.** The state includes normalized ingress rates, previous splits, server utilization, exponentially smoothed delay feedback, completion and drop ratios, network delays and normalized CPU capacities. The centralized reward averages local rewards using the objective weights.
+**State and reward.** The state includes normalized ingress rates, previous splits, server utilization, delay feedback, completion and drop ratios, network delays and normalized CPU capacities. The centralized reward averages local rewards using the objective weights.
 
 **Networks and actions.** The actor and both critics use fully connected ReLU layers of widths 256, 256 and 128. Each critic maps the state and action to a scalar Q-value. The actor samples Gaussian latent actions. Apply softmax separately for each IF, zero unreachable destinations and normalize each row again. The entropy term uses the latent Gaussian log probability, including masked components, without a softmax correction.
 
