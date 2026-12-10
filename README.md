@@ -1,6 +1,6 @@
 # CG-MA-MAB
 
-Traffic traces and experimental settings for clustering-guided decentralized traffic steering. The files document arm construction, D-UCB tuning, online evaluation and the centralized Soft Actor-Critic (SAC) baseline.
+This repository includes traffic traces and experimental settings for clustering-guided decentralized traffic steering. The files document arm construction, D-UCB tuning, online evaluation traces and the centralized Soft Actor-Critic (SAC) baseline.
 
 
 ## Independent workloads
@@ -11,9 +11,9 @@ Traffic traces and experimental settings for clustering-guided decentralized tra
 | [tuning_sim_0.csv](traces/tuning_sim_0.csv) | D-UCB parameter selection | 1 |
 | [execution_sim_0.csv](traces/execution_sim_0.csv) through [execution_sim_9.csv](traces/execution_sim_9.csv) | OMNeT++ evaluation | 10 |
 
-Each file contains epochs 0–999. Columns IF0 through IF7 give ingress request rates. Skip the final MEAN row in the independent files. Each evaluation epoch spans ten simulated seconds. All algorithms share the traffic and OMNeT++ seed-set within a replication.
+Each file contains epochs 0–999. Columns IF0 through IF7 give ingress request rates. Each evaluation epoch spans ten simulated seconds. All algorithms share the traffic and OMNeT++ seed-set within a replication.
 
-[seed.csv](traces/seed.csv) lists the phase (Phase), replication (Sim index), IF and generation seed. Preserve seeds as integers or strings when importing them. Floating-point conversion can lose digits. For IF i, arm construction uses seed i. Tuning uses the recorded SeedSequence outputs. Evaluation run r uses traffic seed 1000i + r + 1 and OMNeT++ seed-set r. Offline K-means uses seed 42.
+[seed.csv](traces/seed.csv) lists the phase (Phase), repetition number (Sim index), IF and generation seed. Preserve seeds as integers or strings when importing them. For IF i, arm construction uses seed i. Tuning uses the recorded SeedSequence outputs. Evaluation run r uses traffic seed 1000i + r + 1 and OMNeT++ seed-set r. Offline K-means uses seed 42.
 
 ### Traffic model
 
